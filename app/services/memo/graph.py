@@ -16,6 +16,7 @@ Public entry point:
 from __future__ import annotations
 
 import asyncio
+import contextlib
 
 import structlog
 from langgraph.graph import END, StateGraph
@@ -32,6 +33,13 @@ from app.services.ticker.resolver_service import resolve_ticker
 log = structlog.stdlib.get_logger()
 
 MAX_ITERATIONS = 3
+
+
+def _lf():
+    from app.services.llm.base import _get_langfuse  # noqa: PLC0415
+
+    return _get_langfuse()
+
 
 # ---------------------------------------------------------------------------
 # Lazy imports for services defined by other Phase-2 agents.
@@ -72,10 +80,24 @@ async def resolve_ticker_node(state: MemoState) -> dict:
     """
     input_str: str = state["request"].ticker_or_name
 
+    span = None
+    lf = _lf()
+    if lf is not None:
+        with contextlib.suppress(Exception):
+            span = lf.span(
+                name="resolve_ticker",
+                trace_id=state.get("trace_id"),
+                input={"ticker_or_name": input_str},
+            )
+
     try:
         resolved = await resolve_ticker(input_str)
         canonical_ticker = resolved.canonical_ticker
         market = resolved.market.value
+
+        if span is not None:
+            with contextlib.suppress(Exception):
+                span.end(output={"canonical_ticker": canonical_ticker, "market": market})
 
         try:
             await AuditPersistence().log_event(
@@ -99,6 +121,10 @@ async def resolve_ticker_node(state: MemoState) -> dict:
     except Exception as exc:
         error_msg = f"ticker_resolve_failed: {exc}"
         log.warning("resolve_ticker_failed", run_id=state["run_id"], error=str(exc))
+
+        if span is not None:
+            with contextlib.suppress(Exception):
+                span.end(output={"error": error_msg})
 
         try:
             await AuditPersistence().log_event(
@@ -132,6 +158,20 @@ async def ingest_and_retrieve_node(state: MemoState) -> dict:
         )
     else:
         query = state["request"].question or f"{canonical_ticker} financial analysis"
+
+    span = None
+    lf = _lf()
+    if lf is not None:
+        with contextlib.suppress(Exception):
+            span = lf.span(
+                name="ingest_and_retrieve",
+                trace_id=state.get("trace_id"),
+                input={
+                    "query": query,
+                    "canonical_ticker": canonical_ticker,
+                    "loop_iterations": state["loop_iterations"],
+                },
+            )
 
     # Fetch all sources concurrently
     try:
@@ -185,6 +225,10 @@ async def ingest_and_retrieve_node(state: MemoState) -> dict:
         log.exception("hybrid_retrieval_failed", run_id=state["run_id"])
         chunks = []
 
+    if span is not None:
+        with contextlib.suppress(Exception):
+            span.end(output={"chunk_count": len(chunks)})
+
     try:
         await AuditPersistence().log_event(
             state["run_id"],
@@ -214,6 +258,19 @@ async def sufficiency_check_node(state: MemoState) -> dict:
     canonical_ticker: str = state["canonical_ticker"] or state["request"].ticker_or_name
     question: str = state["request"].question or f"{canonical_ticker} financial analysis"
 
+    span = None
+    lf = _lf()
+    if lf is not None:
+        with contextlib.suppress(Exception):
+            span = lf.span(
+                name="sufficiency_check",
+                trace_id=state.get("trace_id"),
+                input={
+                    "canonical_ticker": canonical_ticker,
+                    "chunk_count": len(state["retrieved_chunks"]),
+                },
+            )
+
     try:
         result = await _get_sufficiency_reviewer().review(
             canonical_ticker=canonical_ticker,
@@ -233,6 +290,16 @@ async def sufficiency_check_node(state: MemoState) -> dict:
         )
 
     new_iterations = state["loop_iterations"] + 1
+
+    if span is not None:
+        with contextlib.suppress(Exception):
+            span.end(
+                output={
+                    "overall_score": result.overall_score,
+                    "is_sufficient": result.is_sufficient,
+                    "loop_iterations": new_iterations,
+                }
+            )
 
     try:
         await AuditPersistence().log_event(
@@ -264,6 +331,20 @@ async def synthesize_node(state: MemoState) -> dict:
     canonical_ticker: str = state["canonical_ticker"] or state["request"].ticker_or_name
     market_str: str = state["market"] or "US"
 
+    span = None
+    lf = _lf()
+    if lf is not None:
+        with contextlib.suppress(Exception):
+            span = lf.span(
+                name="synthesize",
+                trace_id=state.get("trace_id"),
+                input={
+                    "canonical_ticker": canonical_ticker,
+                    "chunk_count": len(state["retrieved_chunks"]),
+                    "loop_iterations": state["loop_iterations"],
+                },
+            )
+
     try:
         memo: MemoDetail = await _get_synthesizer().synthesize(
             run_id=state["run_id"],
@@ -273,6 +354,15 @@ async def synthesize_node(state: MemoState) -> dict:
             chunks=state["retrieved_chunks"],
             loop_iterations=state["loop_iterations"],
         )
+
+        if span is not None:
+            with contextlib.suppress(Exception):
+                span.end(
+                    output={
+                        "thesis_preview": memo.thesis[:100],
+                        "citation_count": len(memo.citations),
+                    }
+                )
 
         try:
             await AuditPersistence().log_event(
@@ -296,6 +386,9 @@ async def synthesize_node(state: MemoState) -> dict:
         return {"memo": memo}
 
     except Exception as exc:
+        if span is not None:
+            with contextlib.suppress(Exception):
+                span.end(output={"error": str(exc)})
         log.exception("synthesize_failed", run_id=state["run_id"])
         return {"errors": state["errors"] + [f"synthesize_failed: {exc}"]}
 
@@ -307,6 +400,16 @@ async def confidence_score_node(state: MemoState) -> dict:
         log.warning("confidence_score_skipped_no_memo", run_id=state["run_id"])
         return {}
 
+    span = None
+    lf = _lf()
+    if lf is not None:
+        with contextlib.suppress(Exception):
+            span = lf.span(
+                name="confidence_score",
+                trace_id=state.get("trace_id"),
+                input={"run_id": state["run_id"]},
+            )
+
     try:
         result = await _get_confidence_service().score(
             memo=memo,
@@ -314,6 +417,15 @@ async def confidence_score_node(state: MemoState) -> dict:
         )
         memo.confidence_self_report = result.confidence_self_report
         memo.escalation_required = result.escalation_required
+
+        if span is not None:
+            with contextlib.suppress(Exception):
+                span.end(
+                    output={
+                        "confidence_self_report": result.confidence_self_report,
+                        "escalation_required": result.escalation_required,
+                    }
+                )
 
         try:
             await AuditPersistence().log_event(
@@ -338,6 +450,9 @@ async def confidence_score_node(state: MemoState) -> dict:
         return {"memo": memo}
 
     except Exception as exc:
+        if span is not None:
+            with contextlib.suppress(Exception):
+                span.end(output={"error": str(exc)})
         log.exception("confidence_score_failed", run_id=state["run_id"])
         return {"errors": state["errors"] + [f"confidence_score_failed: {exc}"]}
 
@@ -400,6 +515,21 @@ async def run_memo_graph(request: MemoRequest, run_id: str) -> MemoDetail:
     Raises:
         RuntimeError: If the graph completes without producing a memo.
     """
+    lf = _lf()
+    trace = None
+    if lf is not None:
+        try:
+            trace = lf.trace(
+                name="memo_generation",
+                id=run_id,
+                input={"ticker_or_name": request.ticker_or_name, "question": request.question},
+                metadata={"run_id": run_id},
+            )
+        except Exception:
+            log.warning("langfuse_trace_create_failed", run_id=run_id)
+
+    trace_id: str | None = run_id if trace is not None else None
+
     initial_state: MemoState = {
         "run_id": run_id,
         "request": request,
@@ -410,11 +540,26 @@ async def run_memo_graph(request: MemoRequest, run_id: str) -> MemoDetail:
         "loop_iterations": 0,
         "memo": None,
         "errors": [],
+        "trace_id": trace_id,
     }
 
     log.info("memo_graph_started", run_id=run_id, ticker_or_name=request.ticker_or_name)
 
     final_state: dict = await compiled.ainvoke(initial_state)
+
+    if trace is not None:
+        try:
+            final_memo = final_state.get("memo")
+            trace.update(
+                output={
+                    "canonical_ticker": final_memo.canonical_ticker if final_memo else None,
+                    "loop_iterations": final_state.get("loop_iterations", 0),
+                    "escalation_required": final_memo.escalation_required if final_memo else None,
+                },
+                metadata={"loop_iterations": final_state.get("loop_iterations", 0)},
+            )
+        except Exception:
+            log.warning("langfuse_trace_end_failed", run_id=run_id)
 
     if final_state.get("memo") is None:
         raise RuntimeError(

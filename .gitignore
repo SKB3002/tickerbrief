@@ -55,6 +55,7 @@ models/adapters/
 
 # Data (raw/interim — large files)
 data/raw/
+!data/raw/golden_set/
 data/interim/
 data/processed/
 

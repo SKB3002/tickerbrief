@@ -23,6 +23,7 @@ class MemoState(TypedDict):
         loop_iterations:    Number of completed retrieval+sufficiency cycles.
         memo:               Completed MemoDetail once synthesis is done.
         errors:             Accumulated non-fatal error strings from any node.
+        trace_id:           Langfuse root trace ID for per-node span correlation.
     """
 
     run_id: str
@@ -34,3 +35,4 @@ class MemoState(TypedDict):
     loop_iterations: int
     memo: Any                   # MemoDetail | None
     errors: list[str]
+    trace_id: str | None

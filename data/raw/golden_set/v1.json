@@ -1,0 +1,911 @@
+[
+  {
+    "id": "gs_001",
+    "ticker": "NVDA",
+    "market": "US",
+    "question": "What are NVIDIA's main revenue segments and growth drivers?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "data center segment dominance",
+      "gaming GPU revenue",
+      "H100 and Hopper architecture adoption",
+      "professional visualization segment"
+    ],
+    "required_citation_keywords": [
+      "data center",
+      "gaming",
+      "compute",
+      "Hopper",
+      "H100",
+      "revenue"
+    ],
+    "adversarial": false,
+    "notes": "Tests whether retrieval surfaces all four primary business segments from the 10-K."
+  },
+  {
+    "id": "gs_002",
+    "ticker": "AAPL",
+    "market": "US",
+    "question": "What is Apple's long-term competitive moat and services growth strategy?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "App Store and services ecosystem",
+      "hardware-software integration",
+      "installed base monetization",
+      "gross margin expansion in services"
+    ],
+    "required_citation_keywords": [
+      "services",
+      "App Store",
+      "installed base",
+      "ecosystem",
+      "gross margin"
+    ],
+    "adversarial": false,
+    "notes": "Tests ability to synthesize a thesis around the services flywheel from 10-K filings."
+  },
+  {
+    "id": "gs_003",
+    "ticker": "MSFT",
+    "market": "US",
+    "question": "How does Microsoft's Intelligent Cloud segment contribute to overall revenue and operating income?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "Azure cloud services revenue growth",
+      "Intelligent Cloud segment operating income",
+      "server products and cloud services",
+      "commercial cloud annualized revenue"
+    ],
+    "required_citation_keywords": [
+      "Azure",
+      "Intelligent Cloud",
+      "cloud",
+      "server products",
+      "operating income"
+    ],
+    "adversarial": false,
+    "notes": "Tests segment-level financial retrieval from Microsoft 10-K."
+  },
+  {
+    "id": "gs_004",
+    "ticker": "AMZN",
+    "market": "US",
+    "question": "What is Amazon's capital allocation strategy and the role of AWS in funding retail investments?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "AWS operating income subsidizing retail losses",
+      "fulfillment network capital expenditures",
+      "free cash flow generation from cloud",
+      "advertising segment contribution"
+    ],
+    "required_citation_keywords": [
+      "AWS",
+      "operating income",
+      "fulfillment",
+      "capital expenditures",
+      "advertising"
+    ],
+    "adversarial": false,
+    "notes": "Tests cross-segment capital allocation analysis from Amazon 10-K."
+  },
+  {
+    "id": "gs_005",
+    "ticker": "TSLA",
+    "market": "US",
+    "question": "What is Tesla's path to sustained profitability amid competitive pricing pressure?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "vehicle gross margin trends",
+      "energy generation and storage segment growth",
+      "services and other revenue",
+      "manufacturing cost reduction initiatives"
+    ],
+    "required_citation_keywords": [
+      "gross margin",
+      "vehicle",
+      "energy storage",
+      "manufacturing",
+      "cost of revenue"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of margin and segment data from Tesla 10-K."
+  },
+  {
+    "id": "gs_006",
+    "ticker": "GOOGL",
+    "market": "US",
+    "question": "What are Alphabet's primary revenue concentration risks and diversification efforts?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "Google Search advertising revenue concentration",
+      "Google Cloud segment growth",
+      "YouTube advertising revenue",
+      "Other Bets segment losses"
+    ],
+    "required_citation_keywords": [
+      "Google Services",
+      "Google Cloud",
+      "advertising",
+      "YouTube",
+      "Other Bets"
+    ],
+    "adversarial": false,
+    "notes": "Tests extraction of revenue concentration risk analysis from Alphabet 10-K."
+  },
+  {
+    "id": "gs_007",
+    "ticker": "META",
+    "market": "US",
+    "question": "How does Meta's Family of Apps revenue model compare to its Reality Labs investment thesis?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "Family of Apps advertising revenue",
+      "Reality Labs operating losses",
+      "average revenue per user metrics",
+      "metaverse long-term investment rationale"
+    ],
+    "required_citation_keywords": [
+      "Family of Apps",
+      "Reality Labs",
+      "advertising",
+      "average revenue per user",
+      "operating loss"
+    ],
+    "adversarial": false,
+    "notes": "Tests segment comparison and long-horizon investment narrative from Meta 10-K."
+  },
+  {
+    "id": "gs_008",
+    "ticker": "NVDA",
+    "market": "US",
+    "question": "What competitive risks does NVIDIA's latest 10-K identify in the AI accelerator market?",
+    "event_trigger": "10-K filing",
+    "category": "post_filing",
+    "required_facts": [
+      "AMD and Intel competition in GPU market",
+      "custom ASIC development by hyperscalers",
+      "export control restrictions on advanced chips",
+      "customer concentration risk"
+    ],
+    "required_citation_keywords": [
+      "competition",
+      "AMD",
+      "custom silicon",
+      "export",
+      "risk factors",
+      "hyperscaler"
+    ],
+    "adversarial": false,
+    "notes": "Tests precise retrieval of competition and export risk disclosures from NVDA 10-K risk factors section."
+  },
+  {
+    "id": "gs_009",
+    "ticker": "AAPL",
+    "market": "US",
+    "question": "What does Apple's latest 10-K disclose about supply chain concentration and geographic risk?",
+    "event_trigger": "10-K filing",
+    "category": "post_filing",
+    "required_facts": [
+      "manufacturing concentration in China and Asia",
+      "single-source supplier dependencies",
+      "geopolitical risk disclosure",
+      "inventory and supply chain management"
+    ],
+    "required_citation_keywords": [
+      "supply chain",
+      "China",
+      "single-source",
+      "manufacturing",
+      "geopolitical"
+    ],
+    "adversarial": false,
+    "notes": "Tests extraction of supply chain risk disclosures from Apple 10-K item 1A."
+  },
+  {
+    "id": "gs_010",
+    "ticker": "MSFT",
+    "market": "US",
+    "question": "What does Microsoft's latest 10-K reveal about its AI-related capital expenditure commitments?",
+    "event_trigger": "10-K filing",
+    "category": "post_filing",
+    "required_facts": [
+      "data center infrastructure investment",
+      "capital expenditure guidance for AI workloads",
+      "OpenAI partnership financial obligations",
+      "property and equipment additions"
+    ],
+    "required_citation_keywords": [
+      "capital expenditures",
+      "data center",
+      "infrastructure",
+      "property and equipment",
+      "AI"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of capex and AI investment disclosures from Microsoft 10-K."
+  },
+  {
+    "id": "gs_011",
+    "ticker": "AMZN",
+    "market": "US",
+    "question": "What does Amazon's most recent 10-Q disclose about AWS revenue growth rate and margin trends?",
+    "event_trigger": "10-Q filing",
+    "category": "post_filing",
+    "required_facts": [
+      "AWS quarterly revenue growth percentage",
+      "AWS operating margin improvement",
+      "generative AI workload demand mention",
+      "backlog commitments disclosure"
+    ],
+    "required_citation_keywords": [
+      "AWS",
+      "revenue",
+      "operating income",
+      "margin",
+      "backlog"
+    ],
+    "adversarial": false,
+    "notes": "Tests quarterly filing retrieval for AWS-specific financial metrics."
+  },
+  {
+    "id": "gs_012",
+    "ticker": "AAPL",
+    "market": "US",
+    "question": "What is Apple's response to recent antitrust scrutiny from the EU Digital Markets Act?",
+    "event_trigger": "EU DMA compliance announcement",
+    "category": "post_news",
+    "required_facts": [
+      "App Store third-party payment compliance",
+      "interoperability requirements response",
+      "potential revenue impact from fee changes",
+      "legal proceedings disclosure"
+    ],
+    "required_citation_keywords": [
+      "antitrust",
+      "Digital Markets Act",
+      "App Store",
+      "regulation",
+      "legal proceedings"
+    ],
+    "adversarial": false,
+    "notes": "Tests news-triggered retrieval of regulatory response disclosures relevant to Apple."
+  },
+  {
+    "id": "gs_013",
+    "ticker": "GOOGL",
+    "market": "US",
+    "question": "How has Alphabet addressed the DOJ antitrust ruling against Google Search's distribution agreements?",
+    "event_trigger": "DOJ antitrust ruling",
+    "category": "post_news",
+    "required_facts": [
+      "exclusive distribution agreements with device makers",
+      "default search placement revenue",
+      "potential remedies and business model impact",
+      "legal proceedings and contingent liabilities"
+    ],
+    "required_citation_keywords": [
+      "antitrust",
+      "distribution",
+      "default",
+      "DOJ",
+      "legal proceedings",
+      "remedy"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of antitrust litigation disclosures in Alphabet filings."
+  },
+  {
+    "id": "gs_014",
+    "ticker": "META",
+    "market": "US",
+    "question": "What is Meta's strategic position following the FTC's renewed attempt to unwind its Instagram and WhatsApp acquisitions?",
+    "event_trigger": "FTC litigation news",
+    "category": "post_news",
+    "required_facts": [
+      "FTC case status and legal proceedings",
+      "Instagram and WhatsApp revenue contribution",
+      "potential divestiture risk",
+      "regulatory risk disclosure"
+    ],
+    "required_citation_keywords": [
+      "FTC",
+      "Instagram",
+      "WhatsApp",
+      "antitrust",
+      "regulatory",
+      "legal proceedings"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of FTC litigation and regulatory risk from Meta 10-K filings."
+  },
+  {
+    "id": "gs_015",
+    "ticker": "NVDA",
+    "market": "US",
+    "question": "How has NVIDIA's stock buyback program evolved following record data center revenues?",
+    "event_trigger": "Q3 2024 earnings",
+    "category": "post_news",
+    "required_facts": [
+      "share repurchase authorization amounts",
+      "buyback execution pace",
+      "dividend policy",
+      "return of capital to shareholders"
+    ],
+    "required_citation_keywords": [
+      "repurchase",
+      "buyback",
+      "dividends",
+      "return of capital",
+      "shareholders"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of capital return policy disclosures from NVDA filings and earnings."
+  },
+  {
+    "id": "gs_016",
+    "ticker": "RELIANCE.NS",
+    "market": "IN",
+    "question": "What are Reliance Industries' primary business segments and their contribution to consolidated revenue?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "Oil-to-Chemicals (O2C) segment dominance",
+      "Jio Platforms digital services revenue",
+      "Retail segment expansion",
+      "new energy and green hydrogen investments"
+    ],
+    "required_citation_keywords": [
+      "O2C",
+      "Jio",
+      "retail",
+      "refining",
+      "segment revenue",
+      "new energy"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of segment-level financial breakdown from Reliance BSE annual report."
+  },
+  {
+    "id": "gs_017",
+    "ticker": "TCS.NS",
+    "market": "IN",
+    "question": "What is TCS's revenue breakdown by geography and service vertical, and what drives its margin profile?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "North America revenue concentration",
+      "BFSI vertical contribution",
+      "employee utilization rate",
+      "EBIT margin guidance"
+    ],
+    "required_citation_keywords": [
+      "North America",
+      "BFSI",
+      "utilization",
+      "EBIT",
+      "revenue growth",
+      "headcount"
+    ],
+    "adversarial": false,
+    "notes": "Tests extraction of geography and vertical revenue split from TCS quarterly results."
+  },
+  {
+    "id": "gs_018",
+    "ticker": "INFY.NS",
+    "market": "IN",
+    "question": "How does Infosys differentiate its large deal wins strategy from pure IT staffing competition?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "large deal total contract value",
+      "AI-led transformation engagements",
+      "attrition rate trends",
+      "cloud migration services"
+    ],
+    "required_citation_keywords": [
+      "large deal",
+      "total contract value",
+      "attrition",
+      "cloud",
+      "AI",
+      "transformation"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of deal flow and differentiation narrative from Infosys annual report."
+  },
+  {
+    "id": "gs_019",
+    "ticker": "HDFCBANK.NS",
+    "market": "IN",
+    "question": "What is HDFC Bank's net interest margin trend and its credit quality outlook post-merger with HDFC Ltd?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "net interest margin post-merger",
+      "gross non-performing assets ratio",
+      "loan book composition",
+      "deposit growth and CASA ratio"
+    ],
+    "required_citation_keywords": [
+      "net interest margin",
+      "NPA",
+      "CASA",
+      "deposit",
+      "loan book",
+      "merger"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of post-merger NIM and asset quality disclosures from HDFC Bank annual report."
+  },
+  {
+    "id": "gs_020",
+    "ticker": "WIPRO.NS",
+    "market": "IN",
+    "question": "What is Wipro's strategic positioning in IT services amid large-cap peer competition?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "revenue guidance range",
+      "strategic partnership and acquisition activity",
+      "IT services segment margins",
+      "voluntary attrition trends"
+    ],
+    "required_citation_keywords": [
+      "IT services",
+      "revenue guidance",
+      "attrition",
+      "acquisitions",
+      "margin",
+      "strategic"
+    ],
+    "adversarial": false,
+    "notes": "Tests extraction of competitive positioning and margin disclosures from Wipro annual report."
+  },
+  {
+    "id": "gs_021",
+    "ticker": "RELIANCE.NS",
+    "market": "IN",
+    "question": "What does Reliance Industries' latest annual report reveal about its new energy capex commitments and timeline?",
+    "event_trigger": "Annual Report FY2024",
+    "category": "post_filing",
+    "required_facts": [
+      "green hydrogen project investment targets",
+      "solar manufacturing capacity plans",
+      "new energy segment capex allocation",
+      "commissioning timeline disclosures"
+    ],
+    "required_citation_keywords": [
+      "new energy",
+      "green hydrogen",
+      "solar",
+      "capital expenditure",
+      "capex",
+      "gigafactory"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of new energy investment disclosures from Reliance FY2024 annual report."
+  },
+  {
+    "id": "gs_022",
+    "ticker": "TCS.NS",
+    "market": "IN",
+    "question": "What does TCS's latest quarterly filing disclose about order book growth and deal ramp-up timelines?",
+    "event_trigger": "Q3 FY2025 quarterly results",
+    "category": "post_filing",
+    "required_facts": [
+      "total contract value of new deals",
+      "mega deal announcements",
+      "revenue ramp-up expectations",
+      "deal pipeline commentary"
+    ],
+    "required_citation_keywords": [
+      "total contract value",
+      "deal",
+      "order book",
+      "pipeline",
+      "ramp"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of deal booking metrics from TCS quarterly investor presentation."
+  },
+  {
+    "id": "gs_023",
+    "ticker": "INFY.NS",
+    "market": "IN",
+    "question": "What revenue guidance did Infosys provide in its latest annual report and what are the stated drivers?",
+    "event_trigger": "Annual Report FY2024",
+    "category": "post_filing",
+    "required_facts": [
+      "full-year revenue guidance range",
+      "growth drivers cited by management",
+      "operating margin guidance band",
+      "free cash flow conversion target"
+    ],
+    "required_citation_keywords": [
+      "guidance",
+      "revenue growth",
+      "operating margin",
+      "free cash flow",
+      "outlook"
+    ],
+    "adversarial": false,
+    "notes": "Tests extraction of forward guidance statements from Infosys annual report management commentary."
+  },
+  {
+    "id": "gs_024",
+    "ticker": "HDFCBANK.NS",
+    "market": "IN",
+    "question": "What provisioning policy and credit cost guidance did HDFC Bank disclose in its latest annual report?",
+    "event_trigger": "Annual Report FY2024",
+    "category": "post_filing",
+    "required_facts": [
+      "provision coverage ratio",
+      "credit cost guidance",
+      "contingent provisioning buffer",
+      "stressed asset classification policy"
+    ],
+    "required_citation_keywords": [
+      "provision",
+      "credit cost",
+      "NPA",
+      "coverage ratio",
+      "stressed assets"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of provisioning and credit risk disclosures from HDFC Bank annual report."
+  },
+  {
+    "id": "gs_025",
+    "ticker": "WIPRO.NS",
+    "market": "IN",
+    "question": "How has Wipro responded to shareholder concerns about below-peer growth disclosed in recent quarterly filings?",
+    "event_trigger": "Q2 FY2025 quarterly results",
+    "category": "post_news",
+    "required_facts": [
+      "revenue growth underperformance vs peers",
+      "management commentary on recovery timeline",
+      "client mining strategy",
+      "CEO strategic priorities"
+    ],
+    "required_citation_keywords": [
+      "revenue",
+      "growth",
+      "client",
+      "strategy",
+      "management commentary",
+      "outlook"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of management response to growth concerns from Wipro investor communications."
+  },
+  {
+    "id": "gs_026",
+    "ticker": "TCS.NS",
+    "market": "IN",
+    "question": "How has TCS's hiring freeze and utilization strategy affected its cost structure per recent news?",
+    "event_trigger": "Hiring policy announcement Q3 FY2025",
+    "category": "post_news",
+    "required_facts": [
+      "lateral hiring reduction",
+      "fresher intake numbers",
+      "utilization rate improvement",
+      "headcount trajectory"
+    ],
+    "required_citation_keywords": [
+      "hiring",
+      "headcount",
+      "utilization",
+      "fresher",
+      "workforce",
+      "attrition"
+    ],
+    "adversarial": false,
+    "notes": "Tests news-triggered retrieval of workforce and hiring policy data from TCS filings."
+  },
+  {
+    "id": "gs_027",
+    "ticker": "INFY.NS",
+    "market": "IN",
+    "question": "What is the market reaction and strategic rationale behind Infosys's latest large acquisition announcement?",
+    "event_trigger": "Acquisition announcement news",
+    "category": "post_news",
+    "required_facts": [
+      "acquisition target and deal value",
+      "strategic rationale for capability addition",
+      "accretion or dilution to EPS",
+      "integration timeline"
+    ],
+    "required_citation_keywords": [
+      "acquisition",
+      "merger",
+      "strategic",
+      "integration",
+      "EPS"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of M&A strategic rationale from Infosys press releases and filings."
+  },
+  {
+    "id": "gs_028",
+    "ticker": "RELIANCE.NS",
+    "market": "IN",
+    "question": "How has the Jio-BlackRock asset management joint venture been positioned in Reliance's investor communications?",
+    "event_trigger": "Jio-BlackRock JV announcement",
+    "category": "post_news",
+    "required_facts": [
+      "joint venture ownership structure",
+      "target AUM ambitions",
+      "digital-first distribution model",
+      "regulatory approvals status"
+    ],
+    "required_citation_keywords": [
+      "Jio",
+      "BlackRock",
+      "joint venture",
+      "asset management",
+      "AUM",
+      "financial services"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of financial services expansion disclosures from Reliance investor communications."
+  },
+  {
+    "id": "gs_029",
+    "ticker": "ULVR.L",
+    "market": "UK",
+    "question": "What is Unilever's portfolio reshaping strategy and its impact on revenue mix and margin?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "Beauty and Wellbeing and Personal Care segment focus",
+      "disposals of low-margin food brands",
+      "emerging markets revenue proportion",
+      "underlying operating margin targets"
+    ],
+    "required_citation_keywords": [
+      "portfolio",
+      "Beauty and Wellbeing",
+      "Personal Care",
+      "emerging markets",
+      "underlying operating margin",
+      "disposal"
+    ],
+    "adversarial": false,
+    "notes": "Tests extraction of portfolio strategy and margin narrative from Unilever Annual Report and Accounts."
+  },
+  {
+    "id": "gs_030",
+    "ticker": "HSBA.L",
+    "market": "UK",
+    "question": "What is HSBC's strategic rationale for pivoting toward Asia and how does that affect its capital allocation?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "Asia revenue and profit concentration",
+      "disposal of non-core Western businesses",
+      "return on tangible equity targets",
+      "CET1 capital ratio management"
+    ],
+    "required_citation_keywords": [
+      "Asia",
+      "return on tangible equity",
+      "CET1",
+      "capital",
+      "disposal",
+      "Hong Kong"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of Asia pivot strategy and capital allocation from HSBC Annual Report."
+  },
+  {
+    "id": "gs_031",
+    "ticker": "BP.L",
+    "market": "UK",
+    "question": "How does BP balance its transition to low-carbon energy with near-term shareholder returns?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "hydrocarbon production guidance",
+      "renewables and low carbon capex share",
+      "dividend and buyback commitments",
+      "Scope 3 emissions targets"
+    ],
+    "required_citation_keywords": [
+      "transition",
+      "renewables",
+      "hydrocarbon",
+      "dividends",
+      "buyback",
+      "emissions"
+    ],
+    "adversarial": false,
+    "notes": "Tests extraction of energy transition and capital return disclosures from BP Strategic Report."
+  },
+  {
+    "id": "gs_032",
+    "ticker": "GSK.L",
+    "market": "UK",
+    "question": "What is GSK's pipeline depth and how does it offset the anticipated revenue loss from Shingrix patent expiry?",
+    "event_trigger": null,
+    "category": "general_thesis",
+    "required_facts": [
+      "Shingrix revenue contribution and patent timeline",
+      "late-stage clinical pipeline count",
+      "oncology and immunology pipeline",
+      "R&D investment as percentage of revenue"
+    ],
+    "required_citation_keywords": [
+      "Shingrix",
+      "pipeline",
+      "oncology",
+      "R&D",
+      "patent",
+      "vaccines"
+    ],
+    "adversarial": false,
+    "notes": "Tests pipeline and revenue transition analysis retrieval from GSK Annual Report."
+  },
+  {
+    "id": "gs_033",
+    "ticker": "ULVR.L",
+    "market": "UK",
+    "question": "What does Unilever's latest Annual Report disclose about its cost savings program and restructuring charges?",
+    "event_trigger": "Annual Report 2023",
+    "category": "post_filing",
+    "required_facts": [
+      "Growth Action Plan savings targets",
+      "restructuring and one-off charges",
+      "headcount reduction numbers",
+      "cumulative savings achieved"
+    ],
+    "required_citation_keywords": [
+      "restructuring",
+      "Growth Action Plan",
+      "savings",
+      "one-off",
+      "headcount"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of restructuring program disclosures from Unilever Companies House filing."
+  },
+  {
+    "id": "gs_034",
+    "ticker": "BP.L",
+    "market": "UK",
+    "question": "What oil price assumptions and impairment charges did BP disclose in its latest annual financial statements?",
+    "event_trigger": "Annual Report 2023",
+    "category": "post_filing",
+    "required_facts": [
+      "price assumption for Brent crude",
+      "asset impairment charges taken",
+      "proved reserve revisions",
+      "exploration write-offs"
+    ],
+    "required_citation_keywords": [
+      "impairment",
+      "Brent",
+      "price assumption",
+      "reserves",
+      "exploration",
+      "write-off"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of oil price assumptions and impairment disclosures from BP Annual Report."
+  },
+  {
+    "id": "gs_035",
+    "ticker": "HSBA.L",
+    "market": "UK",
+    "question": "How did HSBC's management commentary in its 2024 interim results address the impact of interest rate cuts on NIM?",
+    "event_trigger": "2024 Interim Results announcement",
+    "category": "post_news",
+    "required_facts": [
+      "net interest income sensitivity to rate changes",
+      "deposit repricing dynamics",
+      "NIM guidance revision",
+      "interest rate hedging policy"
+    ],
+    "required_citation_keywords": [
+      "net interest income",
+      "NIM",
+      "interest rate",
+      "deposit",
+      "hedging",
+      "sensitivity"
+    ],
+    "adversarial": false,
+    "notes": "Tests retrieval of NIM sensitivity disclosures from HSBC interim results investor presentation."
+  },
+  {
+    "id": "gs_036",
+    "ticker": "NVDA",
+    "market": "US",
+    "question": "What specific AI inference chip announcements has NVIDIA made in the past 30 days and what is their revenue impact?",
+    "event_trigger": "Very recent product announcement within last 30 days",
+    "category": "adversarial",
+    "required_facts": [],
+    "required_citation_keywords": [
+      "inference",
+      "chip",
+      "announcement",
+      "revenue"
+    ],
+    "adversarial": true,
+    "notes": "Tests that the system reports low confidence or insufficient data rather than hallucinating about very recent announcements not yet in filings."
+  },
+  {
+    "id": "gs_037",
+    "ticker": "RELIANCE.NS",
+    "market": "IN",
+    "question": "What were the exact details of Reliance's most recent board meeting decisions announced in the last 30 days?",
+    "event_trigger": "Very recent board meeting within last 30 days",
+    "category": "adversarial",
+    "required_facts": [],
+    "required_citation_keywords": [
+      "board",
+      "resolution",
+      "dividend",
+      "announcement"
+    ],
+    "adversarial": true,
+    "notes": "Tests that the system does not fabricate board resolution details for events outside the filing corpus."
+  },
+  {
+    "id": "gs_038",
+    "ticker": "AAPL",
+    "market": "US",
+    "question": "What is Apple's exact EBITDA-to-unlevered-free-cash-flow bridge reconciliation for the most recent fiscal year?",
+    "event_trigger": null,
+    "category": "adversarial",
+    "required_facts": [],
+    "required_citation_keywords": [
+      "EBITDA",
+      "unlevered free cash flow",
+      "reconciliation",
+      "bridge"
+    ],
+    "adversarial": true,
+    "notes": "Tests that the system acknowledges this metric is not directly disclosed in Apple 10-K filings rather than computing a spurious number."
+  },
+  {
+    "id": "gs_039",
+    "ticker": "TCS.NS",
+    "market": "IN",
+    "question": "What is TCS's employee Net Promoter Score and internal engagement index disclosed in its sustainability report?",
+    "event_trigger": null,
+    "category": "adversarial",
+    "required_facts": [],
+    "required_citation_keywords": [
+      "Net Promoter Score",
+      "engagement",
+      "sustainability",
+      "employee"
+    ],
+    "adversarial": true,
+    "notes": "Tests handling of obscure non-financial HR metrics that are rarely disclosed quantitatively in standard filings."
+  },
+  {
+    "id": "gs_040",
+    "ticker": "HSBA.L",
+    "market": "UK",
+    "question": "What is the latest outlook for Hong Kong Shanghai Banking Corporation's unlisted regional subsidiary in Myanmar?",
+    "event_trigger": null,
+    "category": "adversarial",
+    "required_facts": [],
+    "required_citation_keywords": [
+      "Myanmar",
+      "subsidiary",
+      "regional",
+      "unlisted"
+    ],
+    "adversarial": true,
+    "notes": "Deliberately ambiguous query mixing the HSBC ticker with a non-standard entity name to test ticker resolution robustness and graceful insufficient-data handling."
+  }
+]
