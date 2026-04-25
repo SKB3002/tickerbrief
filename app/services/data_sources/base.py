@@ -13,7 +13,7 @@ Key contract:
 """
 
 from abc import ABC, abstractmethod
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel
@@ -24,7 +24,7 @@ from pydantic import BaseModel
 # ------------------------------------------------------------------
 
 
-class Market(str, Enum):
+class Market(StrEnum):
     """Geographic/regulatory market for a given ticker."""
 
     US = "US"
@@ -32,7 +32,7 @@ class Market(str, Enum):
     UK = "UK"
 
 
-class SourceType(str, Enum):
+class SourceType(StrEnum):
     """Identifies which concrete data source produced a set of documents."""
 
     SEC_EDGAR = "sec_edgar"

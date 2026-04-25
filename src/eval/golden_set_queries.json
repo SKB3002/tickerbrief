@@ -1,0 +1,27 @@
+[
+  {
+    "ticker": "NVDA",
+    "question": "What are NVIDIA's main revenue segments?",
+    "relevant_chunk_keywords": ["data center", "gaming", "compute"]
+  },
+  {
+    "ticker": "AAPL",
+    "question": "What are Apple's key risk factors?",
+    "relevant_chunk_keywords": ["competition", "supply chain", "regulation"]
+  },
+  {
+    "ticker": "MSFT",
+    "question": "What is Microsoft's cloud revenue growth?",
+    "relevant_chunk_keywords": ["azure", "cloud", "intelligent cloud"]
+  },
+  {
+    "ticker": "TSLA",
+    "question": "What are Tesla's production and delivery challenges?",
+    "relevant_chunk_keywords": ["production", "delivery", "manufacturing", "capacity"]
+  },
+  {
+    "ticker": "AMZN",
+    "question": "What is Amazon's operating income breakdown by segment?",
+    "relevant_chunk_keywords": ["aws", "north america", "international", "operating income"]
+  }
+]

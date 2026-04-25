@@ -37,11 +37,27 @@ class RetrievedChunk(BaseModel):
     cosine_score: float | None
     bm25_score: float | None
     rrf_score: float  # final Reciprocal Rank Fusion score
-    source_type: SourceType
-    source_url: str | None
-    filing_date: str | None
+    source_type: SourceType | None = None
+    source_url: str | None = None
+    filing_date: str | None = None
     canonical_ticker: str
     metadata: dict[str, Any] = {}
+
+
+class HybridRetrievalResult(BaseModel):
+    """Complete result returned by HybridRetriever.retrieve().
+
+    Attributes:
+        query:             The original question passed to the retriever.
+        canonical_ticker:  Ticker filter applied, or None if no filter.
+        chunks:            RRF-ranked list of retrieved chunks.
+        duration_ms:       Wall-clock time for the full hybrid retrieval.
+    """
+
+    query: str
+    canonical_ticker: str | None
+    chunks: list[RetrievedChunk]
+    duration_ms: int
 
 
 class RetrievedContext(BaseModel):
@@ -63,3 +79,15 @@ class RetrievedContext(BaseModel):
     loop_iteration: int = 0
     sources_used: list[SourceType] = []
     missing_dimensions: list[str] = []  # from sufficiency reviewer
+
+
+class RetrievalPreviewRequest(BaseModel):
+    """Request body for POST /api/v1/retrieval/preview.
+
+    Attributes:
+        ticker:   Ticker symbol or company name (resolved by TickerResolverService).
+        question: Analyst question to retrieve context for.
+    """
+
+    ticker: str
+    question: str
