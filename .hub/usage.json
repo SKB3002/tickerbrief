@@ -1,0 +1,65 @@
+{
+  "runs": [
+    {
+      "id": "r_2026-04-24_001",
+      "started_at": "2026-04-24T00:00:00Z",
+      "ended_at": "2026-04-24T00:00:57Z",
+      "command": "/hub:brainstorm",
+      "args": "of how this can be created into a fully technical and financial analysis project here are few things to include in your thinking I was thinking of including web search agent to specifically pull information from various sources about a specific stock, then an agent internally reviews is this information enough or not and continue the accordingly, we will further use a fine tuned model which specializes in financial analysis of a stock or so. I want you to analyze how we can make this into a usable project which actually provides super useful value and also is an interesting advance project as an ai/ml engineer",
+      "tier_declared": "MEDIUM",
+      "tier_observed": "MEDIUM",
+      "approved": true,
+      "chosen_alternative": null,
+      "agents": [
+        {
+          "name": "hub:product-manager",
+          "approx_tokens": 20920
+        }
+      ],
+      "skills": ["hub:socratic-gate"],
+      "files_written": 0,
+      "approx_total_tokens": 20920,
+      "user_verdict": null,
+      "notes": "Socratic Gate phase — waiting on user answers to P0/P1/P2 before producing architectural options."
+    },
+    {
+      "id": "r_2026-04-24_002",
+      "started_at": "2026-04-24T00:30:00Z",
+      "ended_at": "2026-04-24T00:34:42Z",
+      "command": "/hub:plan",
+      "args": "P0 - D, P1 - A+C, P2 - Will Try D if not the best will go for A+B,",
+      "tier_declared": "MEDIUM",
+      "tier_observed": "HIGH",
+      "approved": true,
+      "chosen_alternative": null,
+      "agents": [
+        {
+          "name": "hub:project-planner",
+          "approx_tokens": 52693
+        }
+      ],
+      "skills": ["hub:plan-writing", "hub:socratic-gate", "hub:clean-code"],
+      "files_written": 1,
+      "approx_total_tokens": 52693,
+      "user_verdict": null,
+      "notes": "Produced docs/PLAN-equity-research-agent.md (504 lines, 6 phases, conditional Phase 4 for fine-tuning gated on eval metrics). Token use (~53k) slightly exceeded MEDIUM ceiling (50k) — drift flagged."
+    },
+    {
+      "id": "r_2026-04-25_001",
+      "started_at": "2026-04-25T00:00:00Z",
+      "ended_at": "2026-04-25T00:10:00Z",
+      "command": "(plan revision — direct, no agent dispatch)",
+      "args": "Apply 19 deltas: FastAPI-layered architecture per ENGINEERING_BLUEPRINT, Factory+Strategy for LLM/data-sources/embeddings/vector-store, multi-market equities (US/India/UK), Groq+Gemini Flash, RAGAS-only, Langfuse Cloud, tiered scraping (SEC/yfinance → RSS+trafilatura → search API → Selenium last-resort), fine-tuning demoted to last-resort, hybrid-ratio sweep in Phase 1, ticker resolver, RAGAS via LLMService with documented fallback. Created documentation.md as living status doc.",
+      "tier_declared": "SMALL",
+      "tier_observed": "SMALL",
+      "approved": true,
+      "chosen_alternative": null,
+      "agents": [],
+      "skills": [],
+      "files_written": 2,
+      "approx_total_tokens": 8500,
+      "user_verdict": null,
+      "notes": "Direct revision (no agent). Rewrote PLAN-equity-research-agent.md (~470 lines) and seeded documentation.md (~190 lines). 19 deltas applied including full FastAPI-layered pivot per CODING_PRACTICES + ENGINEERING_BLUEPRINT. Centralization matrix added in PLAN §6 + documentation.md §4."
+    }
+  ]
+}
