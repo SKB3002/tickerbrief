@@ -3,7 +3,7 @@
 > **Living document.** Updated at the end of each phase. The PLAN (`docs/PLAN-equity-research-agent.md`) is the spec; this file is the running ledger of what exists, what each file does, and where we are.
 
 **Last updated:** 2026-04-25
-**Current phase:** Phase 0 complete — Phase 1 (data sources + RAG) is next
+**Current phase:** Phase 2 complete — Phase 3 (eval harness + Langfuse) is next
 **Engineering standards:** `CODING_PRACTICES.md` + `ENGINEERING_BLUEPRINT.md`
 
 ---
@@ -23,8 +23,8 @@ See `docs/PLAN-equity-research-agent.md` §1 for full goals.
 | Phase | Status | Exit criteria met? |
 |---|---|---|
 | 0 — FastAPI scaffold + factories + safety layer | ✅ Complete | See §9 decisions log |
-| 1 — Multi-market data sources + RAG + ratio sweep | ⬜ Not started | — |
-| 2 — Sufficiency loop + memo synthesizer + LangGraph | ⬜ Not started | — |
+| 1 — Multi-market data sources + RAG + ratio sweep | ✅ Complete | 6 sources, hybrid retriever, ingestion pipeline, /retrieval/preview |
+| 2 — Sufficiency loop + memo synthesizer + LangGraph | ✅ Complete | Full graph, /memos endpoints, confidence scoring |
 | 3 — Eval harness + Langfuse maturation | ⬜ Not started | — |
 | 4 — Conditional fine-tuning (gated) | ⬜ Not started | — |
 | 5 — UI (Streamlit client against FastAPI) | ⬜ Not started | — |
