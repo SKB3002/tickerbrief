@@ -1,0 +1,10 @@
+# hybrid_search.yaml
+# BM25:dense retrieval ratio. Tuned empirically in Phase 1.
+# bm25_weight + dense_weight must sum to 1.0.
+
+bm25_weight: 0.3
+dense_weight: 0.7
+top_k_bm25: 20
+top_k_dense: 20
+top_k_final: 15      # after RRF fusion
+rrf_k: 60            # reciprocal rank fusion constant

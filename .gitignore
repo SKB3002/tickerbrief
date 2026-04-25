@@ -1,0 +1,70 @@
+# Environment
+.env
+*.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+wheels/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Models (large binaries)
+models/adapters/
+*.bin
+*.safetensors
+*.pt
+*.ckpt
+
+# Data (raw/interim — large files)
+data/raw/
+data/interim/
+data/processed/
+
+# Logs
+*.log
+logs/
+
+# Alembic
+alembic/__pycache__/
+
+# OS
+.DS_Store
+Thumbs.db

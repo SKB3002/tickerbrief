@@ -3,7 +3,7 @@
 > **Living document.** Updated at the end of each phase. The PLAN (`docs/PLAN-equity-research-agent.md`) is the spec; this file is the running ledger of what exists, what each file does, and where we are.
 
 **Last updated:** 2026-04-25
-**Current phase:** Pre-Phase 0 (planning complete; no code yet)
+**Current phase:** Phase 0 complete — Phase 1 (data sources + RAG) is next
 **Engineering standards:** `CODING_PRACTICES.md` + `ENGINEERING_BLUEPRINT.md`
 
 ---
@@ -22,7 +22,7 @@ See `docs/PLAN-equity-research-agent.md` §1 for full goals.
 
 | Phase | Status | Exit criteria met? |
 |---|---|---|
-| 0 — FastAPI scaffold + factories + safety layer | ⬜ Not started | — |
+| 0 — FastAPI scaffold + factories + safety layer | ✅ Complete | See §9 decisions log |
 | 1 — Multi-market data sources + RAG + ratio sweep | ⬜ Not started | — |
 | 2 — Sufficiency loop + memo synthesizer + LangGraph | ⬜ Not started | — |
 | 3 — Eval harness + Langfuse maturation | ⬜ Not started | — |
@@ -37,7 +37,31 @@ Legend: ⬜ not started · 🟡 in progress · ✅ complete · ⚠️ blocked
 
 > The repo is currently in pre-pivot state — the legacy invoice/vendor codebase still exists and will be ripped out in Phase 0.13 (after a `v0-pre-pivot` git tag preserves history).
 
-### Existing files (to be deleted or rewritten in Phase 0)
+### Phase 0 — built (new `app/` structure)
+
+All legacy directories have been deleted (`agents/`, `tools/`, `memory/`, `graph/`, `api/`, `db/`, `eval/`). New structure is live. Key files:
+
+- `app/main.py` — FastAPI `create_app()` + lifespan
+- `app/core/config.py` — Pydantic Settings (all env vars here, nowhere else)
+- `app/core/database.py` — async SQLAlchemy singleton (query/write/transaction)
+- `app/core/logging.py` — structlog JSON/Console renderer
+- `app/middleware/request_logging_middleware.py` — request_id binding + `request_handled` log
+- `app/api/v1/health_router.py` — `GET /api/v1/health`
+- `app/services/llm/` — Groq + Gemini 2.0 Flash via Factory+Strategy; Langfuse wired in base class
+- `app/services/data_sources/` — 7 source stubs ready for Phase 1 implementation
+- `app/services/embeddings/` — BGE-large-en-v1.5 via factory
+- `app/services/vector_store/` — pgvector store via factory
+- `app/services/ticker/resolver_service.py` — name/ticker → market + canonical via DB → YAML → yfinance
+- `app/services/audit/audit_persistence.py` — immutable audit log (ported from legacy)
+- `app/services/memory/memory_service.py` — async consent-gated persistent memory + in-memory session store
+- `app/schemas/` — llm_schema, ticker_schema, retrieval_schema, data_source_schema
+- `alembic/versions/001-005` — full schema history (audit_logs, persistent_memory, tickers, pgvector, filings, chunks, memos, citations, eval_runs, seed tickers)
+- `configs/hybrid_search.yaml` — BM25:dense defaults (to be tuned in Phase 1)
+- `configs/ticker_aliases.yaml` — 50+ company name → ticker fallbacks
+- `configs/eval.yaml` — RAGAS thresholds + Phase 4 gate
+- `tests/conftest.py` — mock_db, mock_llm_service, mock_audit fixtures; 14/14 tests green
+
+### Legacy files (deleted in Phase 0.13 — history preserved in git tag `v0-pre-pivot`)
 
 | File | Current purpose | Phase 0 fate |
 |---|---|---|

@@ -1,0 +1,21 @@
+# eval.yaml
+# Evaluation configuration for the Equity Research Agent.
+# golden_set_path: path to the labelled golden set used by offline evals.
+# phase4_gate: conditions under which Phase 4 evals are skipped (already passing).
+# thresholds: minimum acceptable scores that gate a deployment.
+
+golden_set_path: "data/raw/golden_set/v1.json"
+
+phase4_gate:
+  skip_if_faithfulness_above: 0.90
+  skip_if_recall_at_10_above: 0.70
+  skip_if_cost_per_memo_below: 0.05
+
+thresholds:
+  mrr_at_10_target: 0.60
+  recall_at_10_target: 0.75
+  ragas_faithfulness_target: 0.90
+  ragas_answer_relevance_target: 0.80
+  ragas_context_precision_target: 0.75
+  cost_per_memo_target: 0.05
+  p50_latency_target_s: 60

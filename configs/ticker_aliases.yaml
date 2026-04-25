@@ -1,0 +1,63 @@
+# ticker_aliases.yaml
+# Maps company names / common abbreviations to canonical tickers.
+# Used as fallback when the DB lookup returns no result.
+#
+# Format:
+#   "search_term_lowercase": "CANONICAL.SUFFIX"
+#
+# Keys MUST be lowercase. Resolver normalises input with .lower().strip() before lookup.
+
+aliases:
+  # India — NSE
+  "reliance": "RELIANCE.NS"
+  "reliance industries": "RELIANCE.NS"
+  "tcs": "TCS.NS"
+  "tata consultancy": "TCS.NS"
+  "tata consultancy services": "TCS.NS"
+  "infosys": "INFY.NS"
+  "hdfc bank": "HDFCBANK.NS"
+  "hdfc": "HDFCBANK.NS"
+  "wipro": "WIPRO.NS"
+  "icici bank": "ICICIBANK.NS"
+  "icici": "ICICIBANK.NS"
+  "bajaj finance": "BAJFINANCE.NS"
+  "asian paints": "ASIANPAINT.NS"
+  "itc": "ITC.NS"
+  "maruti": "MARUTI.NS"
+  "maruti suzuki": "MARUTI.NS"
+  "sun pharma": "SUNPHARMA.NS"
+  "axis bank": "AXISBANK.NS"
+
+  # UK — LSE
+  "unilever": "ULVR.L"
+  "hsbc": "HSBA.L"
+  "bp": "BP.L"
+  "gsk": "GSK.L"
+  "astrazeneca": "AZN.L"
+  "rio tinto": "RIO.L"
+  "shell": "SHEL.L"
+  "lloyds": "LLOY.L"
+  "barclays": "BARC.L"
+  "rolls royce": "RR.L"
+
+  # US — NYSE / NASDAQ
+  "nvidia": "NVDA"
+  "apple": "AAPL"
+  "microsoft": "MSFT"
+  "alphabet": "GOOGL"
+  "google": "GOOGL"
+  "meta": "META"
+  "facebook": "META"
+  "amazon": "AMZN"
+  "tesla": "TSLA"
+  "netflix": "NFLX"
+  "jpmorgan": "JPM"
+  "jp morgan": "JPM"
+  "berkshire": "BRK-B"
+  "berkshire hathaway": "BRK-B"
+  "johnson and johnson": "JNJ"
+  "j&j": "JNJ"
+  "visa": "V"
+  "mastercard": "MA"
+  "exxon": "XOM"
+  "exxon mobil": "XOM"
