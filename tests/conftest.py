@@ -23,7 +23,7 @@ os.environ.setdefault("GEMINI_API_KEY", "test-gemini-key")
 os.environ.setdefault("LANGFUSE_PUBLIC_KEY", "test-lf-pk")
 os.environ.setdefault("LANGFUSE_SECRET_KEY", "test-lf-sk")
 
-from typing import AsyncGenerator
+from collections.abc import AsyncGenerator
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -50,9 +50,7 @@ async def client() -> AsyncGenerator[AsyncClient, None]:
         mock_get.return_value = db_mock
 
         app = create_app()
-        async with AsyncClient(
-            transport=ASGITransport(app=app), base_url="http://test"
-        ) as ac:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
             yield ac
 
 

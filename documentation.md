@@ -2,8 +2,8 @@
 
 > **Living document.** Updated at the end of each phase. The PLAN (`docs/PLAN-equity-research-agent.md`) is the spec; this file is the running ledger of what exists, what each file does, and where we are.
 
-**Last updated:** 2026-04-25
-**Current phase:** Phase 2 complete — Phase 3 (eval harness + Langfuse) is next
+**Last updated:** 2026-05-04
+**Current phase:** Phase 3 in progress — eval harness built; golden set fixed; 42/42 tests green
 **Engineering standards:** `CODING_PRACTICES.md` + `ENGINEERING_BLUEPRINT.md`
 
 ---
@@ -25,7 +25,7 @@ See `docs/PLAN-equity-research-agent.md` §1 for full goals.
 | 0 — FastAPI scaffold + factories + safety layer | ✅ Complete | See §9 decisions log |
 | 1 — Multi-market data sources + RAG + ratio sweep | ✅ Complete | 6 sources, hybrid retriever, ingestion pipeline, /retrieval/preview |
 | 2 — Sufficiency loop + memo synthesizer + LangGraph | ✅ Complete | Full graph, /memos endpoints, confidence scoring |
-| 3 — Eval harness + Langfuse maturation | ⬜ Not started | — |
+| 3 — Eval harness + Langfuse maturation | 🟡 In progress | Harness built; golden set validated; Langfuse wired in LLM base |
 | 4 — Conditional fine-tuning (gated) | ⬜ Not started | — |
 | 5 — UI (Streamlit client against FastAPI) | ⬜ Not started | — |
 
@@ -59,7 +59,17 @@ All legacy directories have been deleted (`agents/`, `tools/`, `memory/`, `graph
 - `configs/hybrid_search.yaml` — BM25:dense defaults (to be tuned in Phase 1)
 - `configs/ticker_aliases.yaml` — 50+ company name → ticker fallbacks
 - `configs/eval.yaml` — RAGAS thresholds + Phase 4 gate
-- `tests/conftest.py` — mock_db, mock_llm_service, mock_audit fixtures; 14/14 tests green
+- `app/services/extraction/` — extractor chain (crawl4ai → trafilatura); Factory+Strategy; `aclose()` for clean Playwright shutdown
+- `app/services/data_sources/google_cse_search_source.py` — Google CSE (100/day free); quota sentinel `error="quota_exceeded"`; key never logged
+- `app/services/data_sources/ddg_search_source.py` — DuckDuckGo fallback; unlimited; no key required; sync in ThreadPoolExecutor
+- `app/services/data_sources/selenium_google_search_source.py` — Selenium headless Chrome opt-in; CAPTCHA detection; not in any market default list
+- `app/services/data_sources/_serp_helpers.py` — shared `build_query_string` + `hits_to_documents` used by all search sources
+- `scripts/test_search_chain.py` — CSE→DDG chain smoke test
+- `scripts/test_selenium_search.py` — Selenium source smoke test
+- `tests/conftest.py` — mock_db, mock_llm_service, mock_audit fixtures; 42/42 tests green
+- `src/eval/golden_set_queries.json` — 5 US golden entries with required id/market/required_citation_keywords fields
+- `tests/unit/test_retrieval_metrics.py` — 21 tests for MRR@k, Recall@k, nDCG@k (pure functions)
+- `tests/unit/test_golden_set_loader.py` — 7 tests for golden set JSON validation + regression guard
 
 ### Legacy files (deleted in Phase 0.13 — history preserved in git tag `v0-pre-pivot`)
 
@@ -153,7 +163,9 @@ Anything that requires touching more files than this is a sign the abstraction h
 | Filings — India | `nsepython` / BSE API |
 | Filings — UK | Companies House REST API |
 | Prices/fundamentals | `yfinance` (multi-market) + Alpha Vantage fallback |
-| News | RSS + `trafilatura` → Tavily/Brave search → Selenium (last-resort only) |
+| Web search | Google CSE (100/day free, primary) → DuckDuckGo (unlimited fallback) |
+| Content extraction | crawl4ai (Playwright, primary) → trafilatura (urllib3, fallback) |
+| News | RSS + content extractor chain → search source chain → Selenium (last-resort, opt-in) |
 | Orchestration | LangGraph (sufficiency loop, capped at 3 iterations) |
 | Eval | RAGAS only (no LLM-as-judge) |
 | Observability | Langfuse Cloud free tier (no Docker) |
@@ -182,6 +194,11 @@ Material decisions captured here so future-me (or a reviewer) can understand the
 | 2026-04-25 | RAGAS routed through our `LLMService` first; fallback to RAGAS's own LLM if adapter incompatible | Trace consistency preferred; pragmatic fallback if it doesn't work |
 | 2026-04-25 | Adopt FastAPI-layered architecture per `ENGINEERING_BLUEPRINT.md` (router → controller → service → persistence) | User has higher engineering standards than the existing repo reflects; layered design + Factory+Strategy match centralization goal |
 | 2026-04-25 | Streamlit demoted from app to thin client; UI deferred until core is solid | Functional core first; cool UI/UX is a polish pass after Phase 4 |
+| 2026-05-04 | Replaced Tavily with Google CSE → DDG fallback chain (completely free) | Tavily has a cost per query; CSE is 100/day free, DDG is unlimited and key-free |
+| 2026-05-04 | Content extraction: crawl4ai (primary) → trafilatura (fallback) | crawl4ai handles JS-heavy sites via Playwright; trafilatura is fast for static HTML; both free |
+| 2026-05-04 | Selenium-driven Google Search added as opt-in experimental source (not in any market list) | Google ToS gray area; CAPTCHA hits immediately in headless mode — useful as emergency fallback only |
+| 2026-05-04 | Selenium-ChatGPT scraping rejected (ToS violation) | Explicitly blocks automated access; risk not justified |
+| 2026-05-04 | Golden set path corrected: `src/eval/golden_set_queries.json` (was `data/raw/golden_set/v1.json`) | Only the src/ path file existed; configs/eval.yaml now points at the correct path |
 
 ---
 

@@ -22,8 +22,8 @@ log = structlog.stdlib.get_logger()
 
 _INSERT_SQL = """
 INSERT INTO audit_logs (run_id, agent_name, action, input_data, output_data, created_at)
-VALUES (:run_id, :agent_name, :action, :input_data::jsonb, :output_data::jsonb, NOW())
-RETURNING id
+VALUES (:run_id, :agent_name, :action, CAST(:input_data AS jsonb), CAST(:output_data AS jsonb), NOW())
+RETURNING log_id
 """
 
 _SELECT_SQL = """
@@ -102,8 +102,7 @@ class AuditPersistence:
         """
         try:
             db = Database.get_instance()
-            rows = await db.query(_SELECT_SQL, {"run_id": run_id})
-            return rows
+            return await db.query(_SELECT_SQL, {"run_id": run_id})
         except Exception:
             log.exception("audit_read_failed", run_id=run_id)
             return []

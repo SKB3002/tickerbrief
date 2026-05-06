@@ -42,7 +42,7 @@ class Settings(BaseSettings):
     # ------------------------------------------------------------------
     llm_provider: str = "groq"
     groq_api_key: str = Field(...)
-    gemini_api_key: str = Field(...)
+    gemini_api_key: str | None = None  # fallback only — optional for local dev
 
     # ------------------------------------------------------------------
     # Langfuse — LLM observability (required)
@@ -62,9 +62,24 @@ class Settings(BaseSettings):
     vector_store_provider: str = "pgvector"
 
     # ------------------------------------------------------------------
+    # URL → text extractor selection (crawl4ai | trafilatura)
+    # The unselected provider is automatically used as fallback by
+    # get_extractor_chain() — see app/services/extraction/factory.py.
+    # ------------------------------------------------------------------
+    extractor_provider: str = "crawl4ai"
+
+    # ------------------------------------------------------------------
+    # Web search — Google CSE primary, DDG automatic fallback
+    # CSE: 100 free queries/day. Leave both fields empty to skip CSE
+    # entirely and rely on DDG only.
+    # ------------------------------------------------------------------
+    google_cse_api_key: str | None = None
+    google_cse_id: str | None = None
+
+    # ------------------------------------------------------------------
     # Optional third-party integrations
     # ------------------------------------------------------------------
-    tavily_api_key: str | None = None
+    tavily_api_key: str | None = None  # legacy — no longer in default chain
     companies_house_api_key: str | None = None
     newsapi_key: str | None = None
     alpha_vantage_api_key: str | None = None

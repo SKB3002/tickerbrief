@@ -4,7 +4,7 @@
 # phase4_gate: conditions under which Phase 4 evals are skipped (already passing).
 # thresholds: minimum acceptable scores that gate a deployment.
 
-golden_set_path: "data/raw/golden_set/v1.json"
+golden_set_path: "src/eval/golden_set_queries.json"
 
 phase4_gate:
   skip_if_faithfulness_above: 0.90

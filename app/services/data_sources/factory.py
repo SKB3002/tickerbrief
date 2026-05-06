@@ -1,20 +1,11 @@
-"""Data source factory — the single dispatch point for source selection.
+"""Data source factory — single dispatch point for source selection.
 
-Callers import only `get_sources_for_market` and `get_source`. They never
-import concrete strategy classes directly. This is the only file that contains
-`if source_type == ...` dispatch logic.
+Callers import only `get_sources_for_market`, `get_source`, and
+`get_search_source_chain`. They never import concrete strategy classes.
 
-Singletons are keyed on SourceType so repeated calls for the same source reuse
-the same cached instance.
-
-Phase 0 note:
-  All concrete strategies are stubs that raise NotImplementedError. The factory
-  itself raises NotImplementedError when a strategy has not yet been implemented.
-  Each source type will be wired in Phase 1 as its concrete class is built.
-
-Note on config.py:
-  No additional config fields are needed for source selection — market routing
-  is determined by the Market enum, not a config value.
+Phase 1+ web search:
+  Default chain is [GOOGLE_CSE → DDG]. The Tavily-backed WEB_SEARCH source
+  remains available but is no longer in the default market lists.
 """
 
 import structlog
@@ -26,124 +17,110 @@ log = structlog.stdlib.get_logger()
 # Module-level registry: SourceType -> DataSource singleton
 _registry: dict[SourceType, DataSource] = {}
 
-# Market -> ordered list of source types (selenium excluded; explicit-request only)
+# Market -> ordered list of source types.
+#
+# WEB_SEARCH (Tavily) and SELENIUM are excluded from these lists. Web search
+# is provided by the GOOGLE_CSE → DDG chain via get_search_source_chain().
 _MARKET_SOURCES: dict[Market, list[SourceType]] = {
     Market.US: [
         SourceType.SEC_EDGAR,
         SourceType.YFINANCE,
         SourceType.RSS_NEWS,
-        SourceType.WEB_SEARCH,
+        SourceType.GOOGLE_CSE,
+        SourceType.DDG,
     ],
     Market.IN: [
         SourceType.BSE_NSE,
         SourceType.YFINANCE,
         SourceType.RSS_NEWS,
-        SourceType.WEB_SEARCH,
+        SourceType.GOOGLE_CSE,
+        SourceType.DDG,
     ],
     Market.UK: [
         SourceType.COMPANIES_HOUSE,
         SourceType.YFINANCE,
         SourceType.RSS_NEWS,
-        SourceType.WEB_SEARCH,
+        SourceType.GOOGLE_CSE,
+        SourceType.DDG,
     ],
 }
+
+# The web-search fallback chain. Callers use this when they want exactly one
+# successful web-search result rather than running both sources.
+_SEARCH_CHAIN: list[SourceType] = [SourceType.GOOGLE_CSE, SourceType.DDG]
 
 
 def get_sources_for_market(market: Market) -> list[DataSource]:
     """Return an ordered list of data sources appropriate for the given market.
 
-    Market routing:
-      US  -> [sec_edgar, yfinance, rss_news, web_search]
-      IN  -> [bse_nse,   yfinance, rss_news, web_search]
-      UK  -> [companies_house, yfinance, rss_news, web_search]
-
-    The selenium source is excluded from these lists and is only available
-    via explicit `get_source(SourceType.SELENIUM)` calls.
-
-    Args:
-        market: The target market (US, IN, or UK).
-
-    Returns:
-        Ordered list of DataSource instances for that market.
-
-    Example::
-
-        from app.services.data_sources import get_sources_for_market, Market
-
-        sources = get_sources_for_market(Market.US)
-        results = await asyncio.gather(*[s.fetch(query) for s in sources])
+    The list includes both GOOGLE_CSE and DDG; if you want fallback semantics
+    (use DDG only when CSE fails or is quota-exhausted), use
+    `get_search_source_chain()` instead.
     """
-    source_types = _MARKET_SOURCES[market]
-    return [get_source(st) for st in source_types]
+    return [get_source(st) for st in _MARKET_SOURCES[market]]
+
+
+def get_search_source_chain() -> list[DataSource]:
+    """Return the web-search fallback chain in order: [Google CSE, DDG].
+
+    Intended for callers that want "first one that returns documents wins".
+    See `app/services/data_sources/google_cse_search_source.py:QUOTA_EXCEEDED`
+    for the sentinel error string the caller can switch on.
+    """
+    return [get_source(st) for st in _SEARCH_CHAIN]
 
 
 def get_source(source_type: SourceType) -> DataSource:
-    """Return a singleton DataSource for the given SourceType.
-
-    Args:
-        source_type: The specific source to retrieve.
-
-    Returns:
-        A cached DataSource instance for the given type.
-
-    Raises:
-        NotImplementedError: When the concrete strategy for source_type has not
-            yet been implemented (Phase 1).
-
-    Example::
-
-        from app.services.data_sources import get_source, SourceType
-
-        source = get_source(SourceType.YFINANCE)
-        result = await source.fetch(query)
-    """
+    """Return a singleton DataSource for the given SourceType."""
     if source_type not in _registry:
         _registry[source_type] = _create_source(source_type)
         log.info("data_source_created", source_type=source_type.value)
-
     return _registry[source_type]
 
 
-# ------------------------------------------------------------------
-# Private helpers
-# ------------------------------------------------------------------
-
-
 def _create_source(source_type: SourceType) -> DataSource:
-    """Instantiate the concrete strategy for the given SourceType.
-
-    Phase 0: all branches raise NotImplementedError.
-    Phase 1: each branch is replaced with the real import + instantiation.
-    """
     if source_type == SourceType.SEC_EDGAR:
         from app.services.data_sources.sec_edgar_source import SecEdgarSource
 
         return SecEdgarSource()
-    elif source_type == SourceType.BSE_NSE:
+    if source_type == SourceType.BSE_NSE:
         from app.services.data_sources.bse_nse_source import BseNseSource
 
         return BseNseSource()
-    elif source_type == SourceType.COMPANIES_HOUSE:
+    if source_type == SourceType.COMPANIES_HOUSE:
         from app.services.data_sources.companies_house_source import CompaniesHouseSource
 
         return CompaniesHouseSource()
-    elif source_type == SourceType.YFINANCE:
+    if source_type == SourceType.YFINANCE:
         from app.services.data_sources.yfinance_source import YFinanceSource
 
         return YFinanceSource()
-    elif source_type == SourceType.RSS_NEWS:
+    if source_type == SourceType.RSS_NEWS:
         from app.services.data_sources.rss_news_source import RssNewsSource
 
         return RssNewsSource()
-    elif source_type == SourceType.WEB_SEARCH:
+    if source_type == SourceType.GOOGLE_CSE:
+        from app.services.data_sources.google_cse_search_source import (
+            GoogleCseSearchSource,
+        )
+
+        return GoogleCseSearchSource()
+    if source_type == SourceType.DDG:
+        from app.services.data_sources.ddg_search_source import DdgSearchSource
+
+        return DdgSearchSource()
+    if source_type == SourceType.WEB_SEARCH:
         from app.services.data_sources.web_search_source import WebSearchSource
 
         return WebSearchSource()
-    elif source_type == SourceType.SELENIUM:
+    if source_type == SourceType.SELENIUM:
         from app.services.data_sources.selenium_source import SeleniumSource
 
         return SeleniumSource()
-    else:
-        raise NotImplementedError(
-            f"{source_type!r} is not a recognised SourceType."
+    if source_type == SourceType.SELENIUM_GOOGLE:
+        from app.services.data_sources.selenium_google_search_source import (
+            SeleniumGoogleSearchSource,
         )
+
+        return SeleniumGoogleSearchSource()
+    raise NotImplementedError(f"{source_type!r} is not a recognised SourceType.")

@@ -294,7 +294,9 @@ def _build_report(report: EvalReport) -> str:
         lat = f"{r.latency_s:.1f}" if not r.error else "—"
         cost = f"${r.cost_usd:.5f}" if r.cost_usd is not None else "N/A"
         err = r.error or ""
-        lines.append(f"| {i} | {ticker} | {market} | {mrr} | {recall} | {faith} | {lat} | {cost} | {err} |")
+        lines.append(
+            f"| {i} | {ticker} | {market} | {mrr} | {recall} | {faith} | {lat} | {cost} | {err} |"
+        )
 
     error_entries = [r for r in report.entry_results if r.error]
     if error_entries:
@@ -430,12 +432,22 @@ async def _persist_to_db(report: EvalReport, golden_set_version: str) -> None:
 def _print_summary(report: EvalReport) -> None:
     print(f"\n=== Eval Summary ({report.timestamp}) ===")
     print(f"Entries: {report.entry_count}  Errors: {report.error_count}")
-    print(f"MRR@10:            {report.avg_mrr_at_10:.4f}  (target >= {_THRESHOLDS['mrr_at_10']:.2f})")
-    print(f"Recall@10:         {report.avg_recall_at_10:.4f}  (target >= {_THRESHOLDS['recall_at_10']:.2f})")
+    print(
+        f"MRR@10:            {report.avg_mrr_at_10:.4f}  (target >= {_THRESHOLDS['mrr_at_10']:.2f})"
+    )
+    print(
+        f"Recall@10:         {report.avg_recall_at_10:.4f}  (target >= {_THRESHOLDS['recall_at_10']:.2f})"
+    )
     print(f"nDCG@10:           {report.avg_ndcg_at_10:.4f}")
-    print(f"Faithfulness:      {report.avg_faithfulness:.4f}  (target >= {_THRESHOLDS['ragas_faithfulness']:.2f})")
-    print(f"Answer Relevancy:  {report.avg_answer_relevancy:.4f}  (target >= {_THRESHOLDS['ragas_answer_relevancy']:.2f})")
-    print(f"Context Precision: {report.avg_context_precision:.4f}  (target >= {_THRESHOLDS['ragas_context_precision']:.2f})")
+    print(
+        f"Faithfulness:      {report.avg_faithfulness:.4f}  (target >= {_THRESHOLDS['ragas_faithfulness']:.2f})"
+    )
+    print(
+        f"Answer Relevancy:  {report.avg_answer_relevancy:.4f}  (target >= {_THRESHOLDS['ragas_answer_relevancy']:.2f})"
+    )
+    print(
+        f"Context Precision: {report.avg_context_precision:.4f}  (target >= {_THRESHOLDS['ragas_context_precision']:.2f})"
+    )
     print(f"p50 Latency:       {report.p50_latency_s:.1f}s")
     if report.avg_cost_usd is not None:
         print(f"Avg Cost/Memo:     ${report.avg_cost_usd:.5f}")

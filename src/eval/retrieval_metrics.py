@@ -88,9 +88,7 @@ def recall_at_k(
     top_k_texts = retrieved_texts[:effective_k]
 
     found = sum(
-        1
-        for kw in relevant_keywords
-        if any(kw.lower() in text.lower() for text in top_k_texts)
+        1 for kw in relevant_keywords if any(kw.lower() in text.lower() for text in top_k_texts)
     )
     return found / len(relevant_keywords)
 
@@ -165,7 +163,11 @@ if __name__ == "__main__":
         print(f"  {name}: {value:.4f}")
 
     # Edge case: empty inputs
-    assert compute_retrieval_metrics([], _keywords) == {"mrr_at_k": 0.0, "recall_at_k": 0.0, "ndcg_at_k": 0.0}
+    assert compute_retrieval_metrics([], _keywords) == {
+        "mrr_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "ndcg_at_k": 0.0,
+    }
     assert recall_at_k(_chunks, []) == 1.0
     assert mrr_at_k(_chunks, []) == 0.0
     assert ndcg_at_k(_chunks, []) == 0.0

@@ -18,7 +18,6 @@ from typing import Any
 
 from pydantic import BaseModel
 
-
 # ------------------------------------------------------------------
 # Enumerations
 # ------------------------------------------------------------------
@@ -40,8 +39,11 @@ class SourceType(StrEnum):
     COMPANIES_HOUSE = "companies_house"
     YFINANCE = "yfinance"
     RSS_NEWS = "rss_news"
-    WEB_SEARCH = "web_search"
+    WEB_SEARCH = "web_search"  # legacy: Tavily-backed; kept for backwards compat
+    GOOGLE_CSE = "google_cse"
+    DDG = "ddg"
     SELENIUM = "selenium"
+    SELENIUM_GOOGLE = "selenium_google"
 
 
 # ------------------------------------------------------------------

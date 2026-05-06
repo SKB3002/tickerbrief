@@ -1,27 +1,42 @@
 [
   {
+    "id": "nvda-001",
     "ticker": "NVDA",
+    "market": "US",
     "question": "What are NVIDIA's main revenue segments?",
-    "relevant_chunk_keywords": ["data center", "gaming", "compute"]
+    "required_citation_keywords": ["data center", "gaming", "compute"],
+    "event_trigger": null
   },
   {
+    "id": "aapl-001",
     "ticker": "AAPL",
+    "market": "US",
     "question": "What are Apple's key risk factors?",
-    "relevant_chunk_keywords": ["competition", "supply chain", "regulation"]
+    "required_citation_keywords": ["competition", "supply chain", "regulation"],
+    "event_trigger": null
   },
   {
+    "id": "msft-001",
     "ticker": "MSFT",
+    "market": "US",
     "question": "What is Microsoft's cloud revenue growth?",
-    "relevant_chunk_keywords": ["azure", "cloud", "intelligent cloud"]
+    "required_citation_keywords": ["azure", "cloud", "intelligent cloud"],
+    "event_trigger": null
   },
   {
+    "id": "tsla-001",
     "ticker": "TSLA",
+    "market": "US",
     "question": "What are Tesla's production and delivery challenges?",
-    "relevant_chunk_keywords": ["production", "delivery", "manufacturing", "capacity"]
+    "required_citation_keywords": ["production", "delivery", "manufacturing", "capacity"],
+    "event_trigger": null
   },
   {
+    "id": "amzn-001",
     "ticker": "AMZN",
+    "market": "US",
     "question": "What is Amazon's operating income breakdown by segment?",
-    "relevant_chunk_keywords": ["aws", "north america", "international", "operating income"]
+    "required_citation_keywords": ["aws", "north america", "international", "operating income"],
+    "event_trigger": null
   }
 ]

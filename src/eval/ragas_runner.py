@@ -81,7 +81,9 @@ def _build_ragas_llm() -> object | None:
             model_name="llama-3.3-70b-versatile",
         )
     except Exception as exc:
-        log.warning("ragas_custom_llm_failed", reason="falling back to ragas default LLM", error=str(exc))
+        log.warning(
+            "ragas_custom_llm_failed", reason="falling back to ragas default LLM", error=str(exc)
+        )
         return None
 
 
